@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import { config } from '../config';
+---
+
+<Base title={`联系 - ${config.name}`} description={`联系${config.name}：${config.email}`}>
+  <div class="max-w-3xl mx-auto px-4 py-20">
+
+    <div class="text-center mb-16">
+      <h1 class="text-3xl font-bold mb-4">联系我</h1>
+      <p class="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
+        有项目合作、工作机会或只是想聊聊？随时联系我。
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+      <!-- 联系表单 -->
+      <div>
+        <h2 class="text-lg font-semibold mb-6">发条消息</h2>
+        <form id="contact-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">姓名</label>
+            <input type="text" name="name" required
+              class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+              placeholder="你的名字" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">邮箱</label>
+            <input type="email" name="email" required
+              class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+              placeholder="your@email.com" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">消息</label>
+            <textarea name="message" rows="4" required
+              class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none"
+              placeholder="说点什么..."></textarea>
+          </div>
+          <button type="submit"
+            class="w-full py-2.5 rounded-lg bg-blue-500 text-white font-medium hover:bg-blue-600 transition-colors">
+            发送
+          </button>
+        </form>
+        <p id="form-status" class="mt-3 text-sm text-center hidden"></p>
+      </div>
+
+      <!-- 联系方式 -->
+      <div>
+        <h2 class="text-lg font-semibold mb-6">其他方式</h2>
+        <div class="space-y-4">
+          <a href={`mailto:${config.email}`}
+            class="flex items-center gap-3 p-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-all">
+            <svg class="w-5 h-5 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <div>
+              <p class="font-medium text-sm">邮箱</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">{config.email}</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-3 p-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+            <svg class="w-5 h-5 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <div>
+              <p class="font-medium text-sm">位置</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">{config.location}</p>
+            </div>
+          </div>
+
+          {Object.entries(config.social).map(([platform, url]) => (
+            <a href={url} target="_blank" rel="noopener noreferrer"
+              class="flex items-center gap-3 p-4 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-all">
+              <svg class="w-5 h-5 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              <div>
+                <p class="font-medium text-sm capitalize">{platform}</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400 truncate">{url.replace('https://', '')}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</Base>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const status = document.getElementById('form-status');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = data.get('name');
+    const email = data.get('email');
+    const message = data.get('message');
+
+    // 构建 mailto 链接
+    const subject = encodeURIComponent(`来自 ${name} 的消息`);
+    const body = encodeURIComponent(`${message}\n\n---\n发件人: ${name} <${email}>`);
+    window.location.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
+
+    if (status) {
+      status.textContent = '正在打开邮箱客户端...';
+      status.className = 'mt-3 text-sm text-center text-blue-500';
+      status.classList.remove('hidden');
+    }
+  });
+</script>

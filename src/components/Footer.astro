@@ -1,0 +1,14 @@
+---
+import { config } from '../config';
+---
+
+<footer class="border-t border-gray-200 dark:border-gray-700 py-8">
+  <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
+    <p>&copy; {new Date().getFullYear()} {config.name}. Built with OneProfile.</p>
+    <div class="flex gap-4">
+      {Object.entries(config.social).map(([platform, url]) => (
+        <a href={url} target="_blank" rel="noopener noreferrer" class="hover:text-blue-500 transition-colors">{platform}</a>
+      ))}
+    </div>
+  </div>
+</footer>
