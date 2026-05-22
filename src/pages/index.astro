@@ -47,7 +47,7 @@ import { config } from '../config';
     <h2 class="text-2xl font-bold mb-8 text-center">精选项目</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {config.projects.slice(0, 4).map((project) => (
-        <a href={project.url} target="_blank" rel="noopener noreferrer" class="block p-6 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition-all">
+        <a href="/projects" class="block p-6 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition-all">
           <div class="flex items-center justify-between mb-2">
             <h3 class="text-lg font-semibold">{project.name}</h3>
             {project.stars && (
