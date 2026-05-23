@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { config } from '../config';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Base>
@@ -47,7 +48,7 @@ import { config } from '../config';
     <h2 class="text-2xl font-bold mb-8 text-center">精选项目</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {config.projects.slice(0, 4).map((project) => (
-        <a href="/projects" class="block p-6 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition-all">
+        <a href={`${base}/projects`} class="block p-6 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition-all">
           <div class="flex items-center justify-between mb-2">
             <h3 class="text-lg font-semibold">{project.name}</h3>
             {project.stars && (
@@ -69,7 +70,7 @@ import { config } from '../config';
       ))}
     </div>
     <div class="text-center mt-8">
-      <a href="/projects" class="text-sm font-medium text-blue-500 hover:text-blue-600 transition-colors">查看所有项目 →</a>
+      <a href={`${base}/projects`} class="text-sm font-medium text-blue-500 hover:text-blue-600 transition-colors">查看所有项目 →</a>
     </div>
   </section>
 
@@ -78,7 +79,7 @@ import { config } from '../config';
     <div class="rounded-2xl p-12 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
       <h2 class="text-3xl font-bold mb-4">想一起合作？</h2>
       <p class="text-lg mb-8 text-gray-500 dark:text-gray-400">随时欢迎联系我，聊聊你的想法。</p>
-      <a href="/contact" class="px-8 py-3 rounded-lg bg-blue-500 text-white font-medium hover:bg-blue-600 transition-colors">
+      <a href={`${base}/contact`} class="px-8 py-3 rounded-lg bg-blue-500 text-white font-medium hover:bg-blue-600 transition-colors">
         开始对话
       </a>
     </div>
